@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thiệp White Valentine</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(180deg,#000000,#2a0018);
+    overflow:hidden;
+    font-family:cursive;
+}
+
+
+/* nền sao */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:radial-gradient(#ff4fa3 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:moveStars 60s linear infinite;
+}
+
+@keyframes moveStars{
+    from{transform:translateY(0);}
+    to{transform:translateY(-200px);}
+}
+
+/* thiệp */
+.card{
+    position:relative;
+    width:90%;
+    max-width:1000px;
+    padding:40px;
+    background:linear-gradient(135deg,#ffd9e4,#ffc0d4);
+    border-radius:25px;
+    text-align:center;
+    color:#8a3a5c;
+    line-height:1.8;
+    box-shadow:0 0 40px #ff4fa3;
+    z-index:2;
+}
+
+
+/* tiêu đề */
+
+.title{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+/* khu vực chữ */
+
+.text{
+    font-size:18px;
+    min-height:250px;
+}
+
+.text p{
+    opacity:0;
+    transform:translateY(10px);
+    animation:fadeIn 1s forwards;
+    margin:12px 0;
+}
+
+@keyframes fadeIn{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* chữ ký */
+
+.sign{
+    position:absolute;
+    bottom:120px;   /* sát đáy thiệp */
+    right:20px;    /* sát góc phải thiệp */
+    font-weight:bold;
+    font-size:20px;
+
+}
+
+
+/* ảnh */
+
+.photo{
+    margin-top:20px;
+}
+
+.photo img{
+    width:200px;
+    border-radius:20px;
+    box-shadow:0 0 15px #ff4fa3;
+}
+
+/* thiên thần */
+
+.cupid{
+    position:absolute;
+    width: 150px;px;
+}
+
+.left{
+    left:-50px;
+    top:80px;
+}
+
+.right{
+    right:-50px;
+    bottom:60px;
+}
+
+/* trái tim */
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation:fly linear infinite;
+    z-index:5;
+}
+
+
+@keyframes fly{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-110vh) scale(1.6);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<audio id="nhac" loop>
+    <source src="Ngàn Năm Ánh Sáng [V4gKZ4MwvvY].mp3" type="audio/mpeg">
+</audio>
+
+
+
+<div class="card">
+
+<img class="cupid left"
+src="meme-tinh-yeu-thumbnail-removebg-preview.png">
+
+<div class="title">
+14/3 - White Valentine 💌
+</div>
+
+<div class="text" id="typingText"></div>
+
+<div class="photo">
+<img src="Diuu.jpg">
+</div>
+
+<div class="sign">
+mãiii thuongggg 💖
+</div>
+
+<img class="cupid right"
+src="meme-tinh-yeu-thumbnail-removebg-preview.png">
+
+</div>
+
+<script>
+
+/* các đoạn chữ */
+
+const doanChu = [
+"Có đôi điều muốn nhắn gửi tới cô ấy ạ ❤️",
+
+"Toi biết là bạn đang cảm thấy mối quan hệ của tụi mình nó đang trùng xuống 1 xíu",
+"Thế nhưng toi cũm vui cơ, bởi chán thì mới thuong nhau, làm gì có ai thuong nhau mà khong trải qua cảm giai đoạn này",
+"Thuong nhau mà cứ nhàn quá, cứ yên bình quá thì làm gì còn gọi là tình iuu hen.",
+"Tụi mình cùng nhau đi qua cái khoảng thời gian này nha.",
+"Bởi gặp được cậu đã khó lém rùi, giờ tụi mình chỉ cần đi cùng nhau thui.",
+"Làm gì có ai muốn bỏ lỡ một cô gái cute, hay quạo, giỏi giang như Dịu đâu tròi.",
+"Va lung tung vui vẻ hen, va vào tình củm của toi nứaa.",
+"Lun có một khứa nói nhèo ở đây để ôm tất cả mọi thứ của bạn ạ 💖"
+];
+
+
+/* hiện từng đoạn */
+
+let index = 0;
+
+function hienDoan(){
+
+    if(index >= doanChu.length) return;
+
+    let p = document.createElement("p");
+    p.innerText = doanChu[index];
+
+    document.getElementById("typingText").appendChild(p);
+
+    index++;
+
+    setTimeout(hienDoan,2000);
+
+}
+
+hienDoan();
+
+
+/* tạo trái tim bay */
+
+function taoTraiTim(){
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const colors = ["#ff4fa3","#ff77c8","#ff2e7a","#ff9bd6","#ff5fa8"];
+
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*25 + 15) + "px";
+    heart.style.color = colors[Math.floor(Math.random()*colors.length)];
+    heart.style.animationDuration = (Math.random()*5 + 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },9000);
+
+}
+
+setInterval(taoTraiTim,200);
+window.addEventListener("click", function(){
+    document.getElementById("nhac").play();
+});
+
+</script>
+
+</body>
+</html>
